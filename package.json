@@ -1,0 +1,10 @@
+{
+  "name": "currency-convertor",
+  "version": "1.0.0",
+  "description": "Basic Currency converter in HTML, CSS and JS.",
+  "license": "ISC",
+  "author": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

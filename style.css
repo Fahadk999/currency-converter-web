@@ -1,0 +1,152 @@
+tml, body {
+    color: white;
+    background-color: wheat;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#container {
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-color: #e8460c;
+    gap: 10px;
+}
+
+#convertor-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#contact-section {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#contact-section p {
+    margin: 3px;
+}
+
+#result-block {
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    -webkit-appearance: none;
+    border: none;
+    margin-top: 5px;
+    padding: 5px 0px;
+    border-radius: 6px;
+    outline: 1px solid #fff;
+    background-color: #e8460c;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.15s ease-in-out;
+    cursor: pointer;
+    font-size: large;
+}
+
+button:hover {
+    background-color: #aa350ac5;
+}
+
+.input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    outline: 1px solid white;
+}
+
+.input label {
+    white-space: nowrap;
+    width: 110px;
+}
+
+select,
+input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+select {
+    text-align: center;
+    margin-left: 8px;
+    -webkit-appearance: none;
+    color: #e8460c;
+    outline: 1px solid white;
+    transition: background-color 0.15s ease-in-out,
+                color 0.15s ease-in-out;
+}
+
+select:hover {
+    color: white;
+    background-color: #e8460c;
+}
+
+input {
+    text-align: right;
+}
+
+.input input {
+    margin-left: 8px;
+    color: #e8460c;
+    font-family: fantasy;
+}
+
+option {
+    background-color: white;
+    color: #e8460c;
+}
+
+#result-block {
+    display: flex;
+    flex: 1;
+    background-color: white;
+    border-radius: 6px;
+    color: #e8460c;
+}
+
+/* remove flex if not working */
+hr {
+    border: none;
+    background-color: #e8460c;
+    height: 2px;
+    margin-top: 0px;
+    width: calc(100% - 20px);
+    padding: 0px 5px;
+}
+
+.title {
+    flex: 1;
+    padding: 0px 5px;
+    font-weight: bold;
+    margin-bottom: 0px;
+}
+
+.answer {
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    font-family: fantasy;
+    font-weight: normal;
+    font-size: 30px;
+    margin-bottom: 5px;
+}

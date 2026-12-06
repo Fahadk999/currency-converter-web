@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Convertor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div class="box" id="convertor-container">
+            <div class="input convert-from">
+                <label for="country-from">Convert From:</label>
+                <select id="country-from" name="country" autocomplete="country" required>
+                    <option value="" disabled selected>Select your country</option>
+                </select><br/>
+            </div>
+            <div class="input convert-to">
+                <label for="country-to">Convert To: </label>
+                <select id="country-to" name="country" autocomplete="country" required>
+                    <option value="" disabled selected>Select your country</option>
+                </select>
+            </div>
+            <div class="input input-amount">
+                <label for="enter-amount">Enter Amount:</label>
+                <input type="text" class="enter-amount" placeholder="e.g 15000"/>
+            </div>
+            <button>Convert</button>
+        </div>
+        <div id="result-block" class="box">
+            <!-- result box somewhere here -->
+            <p class="title">Result:</p><hr>
+            <p class="answer">100</p>
+        </div>
+        <div id="contact-section">
+            <p>About</p>
+            <p>Contact</p>
+            <p>Feedback</p>
+        </div>
+    </div>
+    <script src="script.js" defer></script> 
+</body>
+</html>
