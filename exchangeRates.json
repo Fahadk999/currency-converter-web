@@ -1,0 +1,28 @@
+{
+  "bases": {
+    "United States": {
+      "United States": 1.0,
+      "Pakistan": 276.25,
+      "United Kingdom": 0.769345,
+      "Saudi Arabia": 3.748233
+    },
+    "Pakistan": {
+      "United States": 0.00362,
+      "Pakistan": 1.0,
+      "United Kingdom": 0.002785,
+      "Saudi Arabia": 0.013568
+    },
+    "United Kingdom": {
+      "United States": 1.299807,
+      "Pakistan": 359.071678,
+      "United Kingdom": 1.0,
+      "Saudi Arabia": 4.871979
+    },
+    "Saudi Arabia": {
+      "United States": 0.266792,
+      "Pakistan": 73.701395,
+      "United Kingdom": 0.205255,
+      "Saudi Arabia": 1.0
+    }
+  }
+}

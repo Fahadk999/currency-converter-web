@@ -2,10 +2,20 @@ const countryList = ["United States", "Pakistan", "United Kingdom", "Saudia Arab
 const countryVal = ["US", "PK", "GB", "SA"];
 document.addEventListener("DOMContentLoaded", initPage())
 function initPage () {
+    // elements
     const convFrom = document.querySelector("#country-from");
     const convTo = document.querySelector("#country-to");
+    const result = document.querySelector(".answer");
+
+    //buttons
+    const convertBtn = document.querySelector(".convert");
+
     AddList(convFrom);
     AddList(convTo);
+    convertBtn.addEventListener("click", () => {
+        result.innerText = 5;
+    });
+
 }
 
 function AddList (parentElem) {
@@ -16,3 +26,5 @@ function AddList (parentElem) {
         parentElem.append(option);
     }
 }
+
+function Convert () {}
