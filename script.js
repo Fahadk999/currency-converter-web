@@ -32,19 +32,21 @@ function initPage () {
     convertBtn.addEventListener("click", () => {
         Convert(convFrom, convTo, input.value, result);
     });
-    for (let i = 0; i < allOptions.length; i++) {
-        const opt = allOptions[i];
-        opt.addEventListener("click", () => {
-            const img = opt.parentElement.nextElementSibling;
-            console.log(img);
 
-            img.src = imgList[i-1];
-            img.alt = "Country List";
+    [convFrom, convTo].forEach(select => {
+        select.addEventListener("change", () => {
+            const img = select.nextElementSibling;
+
+            const index = countryVal.indexOf(select.value);
+
+            img.src = imgList[index];
+            img.alt = "Country Flag";
         });
-    }
+    });
 }
 
 function AddList (parentElem) {
+    // may repace with smth otehr than option
     for (let i = 0; i < countryList.length; i++) {
         // const img = document.createElement("img");
         const option = document.createElement("option");
@@ -64,4 +66,4 @@ function Convert (base1, base2, val, target) {
     target.innerText = (rate*val).toFixed(2);
 }
 
-document.addEventListener("DOMContentLoaded", initPage)
+document.addEventListener("DOMContentLoaded", initPage);
