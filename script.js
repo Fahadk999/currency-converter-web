@@ -1,6 +1,6 @@
 const countryList = ["United States", "Pakistan", "United Kingdom", "Saudia Arabia"];
 const imgList = [
-    "https://www.worldometers.info/images/flags/w120/usa.webp",
+    "https://www.worldometers.info/images/flags/w120/us.webp",
     "https://www.worldometers.info/images/flags/w120/pk.webp",
     "https://www.worldometers.info/images/flags/w120/gb.webp",
     "https://www.worldometers.info/images/flags/w120/sa.webp"
@@ -33,18 +33,13 @@ function initPage () {
         Convert(convFrom, convTo, input.value, result);
     });
     for (let i = 0; i < allOptions.length; i++) {
-        opt = allOptions[i];
+        const opt = allOptions[i];
         opt.addEventListener("click", () => {
-            const parentElem = opt.parentElement;
-            const img = document.createElement("img");
+            const img = opt.parentElement.nextElementSibling;
+            console.log(img);
 
-            img.src = imgList[i];
+            img.src = imgList[i-1];
             img.alt = "Country List";
-            img.style.width = "40px";
-            img.style.marginLeft = "5px";
-            img.style.border = "3px solid #34b1eb";
-            img.style.borderRadius = "5px";
-            parentElem.append(img);
         });
     }
 }

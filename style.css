@@ -156,6 +156,8 @@ hr {
 
 .flag {
     width: 40px;
+    height: 20px;
+    background-color: #34b1eb;
     object-fit: contain;
     margin-left: 5px;
     border: 3px solid #34b1eb;
