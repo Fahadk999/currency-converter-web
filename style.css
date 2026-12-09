@@ -1,5 +1,4 @@
 html, body {
-    color: white;
     background-color: wheat;
     min-height: 100%;
     font-family: Arial, Helvetica, sans-serif;
@@ -8,8 +7,12 @@ html, body {
     justify-content: center;
     align-items: flex-start;
 }
+body {
+    color: white;
+}
 
 #container {
+    min-width: 400px;
     padding: 15px;
     border-radius: 6px;
     display: flex;
@@ -149,4 +152,14 @@ hr {
     font-weight: normal;
     font-size: 30px;
     margin-bottom: 5px;
+}
+
+.flag {
+    width: 40px;
+    height: 20px;
+    background-color: #34b1eb;
+    object-fit: contain;
+    margin-left: 5px;
+    border: 3px solid #34b1eb;
+    border-radius: 5px;
 }
