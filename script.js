@@ -1,13 +1,16 @@
-const countryList = ["United States", "Pakistan", "United Kingdom", "Saudia Arabia"];
-const imgList = [
-    "https://www.worldometers.info/images/flags/w120/us.webp",
-    "https://www.worldometers.info/images/flags/w120/pk.webp",
-    "https://www.worldometers.info/images/flags/w120/gb.webp",
-    "https://www.worldometers.info/images/flags/w120/sa.webp"
-];
 const countryVal = ["USD", "PKR", "GBP", "SAR"];
 
-let rates;
+let rates = null;
+
+async function LoadJSON () {
+    const response = await fetch("rates.json");
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+    rates = await response.json();
+    initPage();
+}
+
 fetch("rates.json")
     .then(response => response.json())
     .then(data => {
@@ -38,32 +41,54 @@ function initPage () {
             const img = select.nextElementSibling;
 
             const index = countryVal.indexOf(select.value);
+            console.log(rates);
+            console.log(select.value);
 
-            img.src = imgList[index];
+            img.src = rates[select.value]["flag"];
             img.alt = "Country Flag";
         });
     });
+
+
+
+
+
+
+
+
+
+
+    console.log(rates);
+    const keys = Object.keys(rates);
+    //for (const k in keys) {
+    //    console.log(keys[k]);
+    //}
+    console.log(rates["USD"]["name"]);
 }
 
 function AddList (parentElem) {
-    // may repace with smth otehr than option
-    for (let i = 0; i < countryList.length; i++) {
-        // const img = document.createElement("img");
+    const keys = Object.keys(rates);
+    for (const code in keys) {
+        console.log(keys[code]);
+
         const option = document.createElement("option");
 
-        // img.src = imgList[i];
-        // img.alt = "Country List";
-        // img.style.width = "30px";
-        option.textContent = countryList[i];
-        option.value = countryVal[i];
-        // option.append(img);
+        option.textContent = keys[code].name;
+        option.value = rates[code];
+        console.log("fdfs", option.value);
         parentElem.append(option);
     }
 }
 
 function Convert (base1, base2, val, target) {
-    let rate = rates[base1.value][base2.value];
-    target.innerText = (rate*val).toFixed(2);
+    //let rate = rates[base1.value]["rates"][base2.value];
+    let rate = rates["USD"]["rates"]["PKR"];
+    let symbol = rates["USD"]["symbol"];
+    target.innerText = symbol + ((rate*val).toFixed(2)).toString();
+    console.log(rate);
+    console.log(base1.value);
+    console.log(base2.value);
 }
 
-document.addEventListener("DOMContentLoaded", initPage);
+document.addEventListener("DOMContentLoaded", LoadJSON);
+
