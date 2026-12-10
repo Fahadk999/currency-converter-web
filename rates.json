@@ -1,26 +1,46 @@
 {
     "USD": {
-        "USD": 1,
-        "PKR": 276.70,
-        "GBP": 0.7699,
-        "SAR": 3.7529
+        "rates": {
+            "USD": 1,
+            "PKR": 276.70,
+            "GBP": 0.7699,
+            "SAR": 3.7529
+        },
+        "flag" : "https://www.worldometers.info/images/flags/w120/us.webp",
+        "symbol": "$",
+        "name" : "United States"
     },
     "PKR": {
-        "USD": 0.003614,
-        "PKR": 1,
-        "GBP": 0.002782,
-        "SAR": 0.013563
+        "rates": {
+            "USD": 0.003614,
+            "PKR": 1,
+            "GBP": 0.002782,
+            "SAR": 0.013563
+        },
+        "flag" : "https://www.worldometers.info/images/flags/w120/pk.webp",
+        "symbol" : "Rs",
+        "name" : "Pakistan"
     },
     "GBP": {
-        "USD": 1.29887,
-        "PKR": 359.397324,
-        "GBP": 1,
-        "SAR": 4.874529
+        "rates": {
+            "USD": 1.29887,
+            "PKR": 359.397324,
+            "GBP": 1,
+            "SAR": 4.874529
+        },
+        "flag" : "https://www.worldometers.info/images/flags/w120/gb.webp",
+        "symbol" : "£",
+        "name" : "United Kingdom"
     },
     "SAR": {
-        "USD": 0.266461,
-        "PKR": 73.729649,
-        "GBP": 0.205148,
-        "SAR": 1
+        "rates": {
+            "USD": 0.266461,
+            "PKR": 73.729649,
+            "GBP": 0.205148,
+            "SAR": 1
+        },
+        "flag" : "https://www.worldometers.info/images/flags/w120/sa.webp",
+        "symbol" : "\u20C1",
+        "name" : "Saudia Arabia"
     }
 }
