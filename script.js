@@ -15,6 +15,7 @@ function initPage () {
     const convTo = document.querySelector("#country-to");
     const result = document.querySelector(".answer");
     const input = document.querySelector(".enter-amount");
+    const fromSymbol = document.querySelector(".input-symbol");
 
     //buttons
     const convertBtn = document.querySelector(".convert");
@@ -35,6 +36,10 @@ function initPage () {
             img.alt = "Country Flag";
         });
     });
+    convFrom.addEventListener("change", () => {
+        // here
+        fromSymbol.innerText = rates[convFrom.value]["symbol"];
+    });
 }
 
 function AddList (parentElem) {
@@ -50,8 +55,8 @@ function AddList (parentElem) {
 }
 
 function Convert (base1, base2, val, target) {
-    let rate = rates[base1.value]["rates"][base2.value];
-    let symbol = rates[base2.value]["symbol"];
+    const rate = rates[base1.value]["rates"][base2.value];
+    const symbol = rates[base2.value]["symbol"];
     target.innerText = `${symbol} ${(rate*val).toFixed(2)}`;
 }
 
