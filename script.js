@@ -25,7 +25,7 @@ function initPage () {
     AddList(convTo);
     const allOptions = document.querySelectorAll("option");
 
-    input.addEventListener("change", () => {
+    convertBtn.addEventListener("click", () => {
         Convert(convFrom, convTo, input.value, result);
     });
 
