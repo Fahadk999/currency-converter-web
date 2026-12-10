@@ -78,6 +78,25 @@ button:hover {
     width: 110px;
 }
 
+.input-wrapper {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    background-color: white;
+    border-radius: 6px;
+    margin-left: 8px;
+}
+.input-symbol {
+    font-size: 15px;
+    width: fit-content;
+    color: #e8460c; 
+    margin-left: 8px;
+    flex: 1;
+}
+.enter-amount:focus {
+    outline: none;
+}
+
 select,
 input {
     flex: 1;
@@ -106,6 +125,7 @@ select:hover {
 
 input {
     text-align: right;
+    -webkit-appearance: none;
 }
 
 .input input {
@@ -127,7 +147,6 @@ option {
     color: #e8460c;
 }
 
-/* remove flex if not working */
 hr {
     border: none;
     background-color: #e8460c;
