@@ -1,5 +1,3 @@
-const countryVal = ["USD", "PKR", "GBP", "SAR"];
-
 let rates = null;
 
 async function LoadJSON () {
@@ -32,8 +30,6 @@ function initPage () {
     [convFrom, convTo].forEach(select => {
         select.addEventListener("change", () => {
             const img = select.nextElementSibling;
-
-            const index = countryVal.indexOf(select.value);
 
             img.src = rates[select.value]["flag"];
             img.alt = "Country Flag";
