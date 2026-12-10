@@ -189,3 +189,47 @@ hr {
     border: 3px solid var(--blue-color);
     border-radius: 5px;
 }
+
+/* Pop Up */
+.popup {
+    text-align: center;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    top: 2px;
+    font-size: 12px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border-radius: 6px;
+    color: #424242;
+    padding: 2px 10px;
+    transition: opacity 0.2s ease-in,
+                transform 0.2s ease-in;
+}
+
+.popup.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+.popup-close {
+    background-color: red;
+    top: 0px;
+    margin: 0px;
+    z-index: 10000;
+    position: fixed;
+    color: white;
+    outline: none;
+    -webkit-appearance: none;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 0px;
+}
+
