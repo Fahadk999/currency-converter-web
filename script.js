@@ -55,9 +55,18 @@ function AddList (parentElem) {
 }
 
 function Convert (base1, base2, val, target) {
-    const rate = rates[base1.value]["rates"][base2.value];
-    const symbol = rates[base2.value]["symbol"];
-    target.innerText = `${symbol} ${(rate*val).toFixed(2)}`;
+    const val1 = base1.value;
+    const val2 = base2.value;
+    if (val1 && val2) {
+        const rate = rates[val1]["rates"][val2];
+        const symbol = rates[val2]["symbol"];
+        target.innerText = `${symbol} ${(rate*val).toFixed(2)}`;
+    }
+    // high light the unfilled box
+    else {
+        base1.style.outline = "2px solid red";
+        base2.style.outline = "2px solid red";
+    }
 }
 
 document.addEventListener("DOMContentLoaded", LoadJSON);
