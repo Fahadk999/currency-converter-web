@@ -192,44 +192,47 @@ hr {
 
 /* Pop Up */
 .popup {
-    text-align: center;
-    position: fixed;
-    transform: translate(-50%, -50%);
-    top: 2px;
-    font-size: 12px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: white;
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    white-space: nowrap;
+    padding: 8px 12px;
     border-radius: 6px;
-    color: #424242;
-    padding: 2px 10px;
-    transition: opacity 0.2s ease-in,
-                transform 0.2s ease-in;
+    background-color: #222;
+    color: #fff;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in,
+                transfrom 0.3s ease-in;
 }
 
-.popup.hidden {
-    opacity: 0;
+.popup.visible, .popup-close.visible {
+    opacity: 1;
     transform: translateY(-10px);
 }
 .popup-close {
+    position: absolute;
     background-color: red;
-    top: 0px;
-    margin: 0px;
-    z-index: 10000;
-    position: fixed;
+    z-index: 999;
     color: white;
     outline: none;
-    -webkit-appearance: none;
-    display: flex;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-    height: 20px;
-    width: 20px;
-    cursor: pointer;
-    border-radius: 50%;
     padding: 0px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    left: calc(100% + 270px);
+    transform: translateY(-80%);
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in,
+                transfrom 0.3s ease-in;
 }
 
+.input-country {
+    position: relative;
+    display: inline-flex;
+}

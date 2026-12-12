@@ -16,16 +16,18 @@ function initPage () {
     const result = document.querySelector(".answer");
     const input = document.querySelector(".enter-amount");
     const fromSymbol = document.querySelector(".input-symbol");
+    const popup = document.querySelector(".popup");
 
     //buttons
     const convertBtn = document.querySelector(".convert");
+    const popupClose = document.querySelector(".popup-close");
 
     AddList(convFrom);
     AddList(convTo);
     const allOptions = document.querySelectorAll("option");
 
     convertBtn.addEventListener("click", () => {
-        Convert(convFrom, convTo, input.value, result);
+        Convert(convFrom, convTo, input.value, result, popup, popupClose);
     });
 
     [convFrom, convTo].forEach(select => {
@@ -39,6 +41,10 @@ function initPage () {
     convFrom.addEventListener("change", () => {
         // here
         fromSymbol.innerText = rates[convFrom.value]["symbol"];
+    });
+    
+    popupClose.addEventListener("click", () => {
+        closePopUp(popup, popupClose);
     });
 }
 
@@ -54,7 +60,7 @@ function AddList (parentElem) {
     }
 }
 
-function Convert (base1, base2, val, target) {
+function Convert (base1, base2, val, target, popup, popupClose) {
     const val1 = base1.value;
     const val2 = base2.value;
     if (val1 && val2) {
@@ -62,12 +68,18 @@ function Convert (base1, base2, val, target) {
         const symbol = rates[val2]["symbol"];
         target.innerText = `${symbol} ${(rate*val).toFixed(2)}`;
     }
-    // high light the unfilled box
+    // Popup visible
     else {
-        base1.style.outline = "2px solid red";
-        base2.style.outline = "2px solid red";
+        popup.classList.add("visible");
+        popupClose.classList.add("visible");
     }
 }
+
+function closePopUp (popup, popupClose) {
+    popup.classList.remove("visible");
+    popupClose.classList.remove("visible");
+}
+
 
 document.addEventListener("DOMContentLoaded", LoadJSON);
 
